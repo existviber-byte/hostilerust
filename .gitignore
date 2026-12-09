@@ -1,0 +1,14 @@
+# Runtime data: пользователи/промокоды не должны попадать в git
+data/
+*.json
+*.db
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Secrets
+.env

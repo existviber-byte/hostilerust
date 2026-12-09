@@ -1,5 +1,7 @@
 import json
+import os
 import random
+from pathlib import Path
 from aiogram import Bot, Dispatcher, types
 from aiogram.utils import executor
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
@@ -17,15 +19,19 @@ tz = pytz.timezone("Europe/Moscow")
 
 state = {}
 
+# Путь к данным можно указать переменной DATA_DIR при деплое на хост
+DATA_DIR = Path(os.getenv("DATA_DIR", "data"))
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
 def load(name):
     try:
-        with open(f"data/{name}.json","r") as f:
+        with open(DATA_DIR / f"{name}.json","r") as f:
             return json.load(f)
     except:
         return []
 
 def save(name,data):
-    with open(f"data/{name}.json","w") as f:
+    with open(DATA_DIR / f"{name}.json","w") as f:
         json.dump(data,f,indent=2)
 
 # ---------- USER ----------
